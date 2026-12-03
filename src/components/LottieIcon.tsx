@@ -31,11 +31,9 @@ import linkedinAnim from '../assets/lottie/linkedin.json';
 import menuToggleAnim from '../assets/lottie/menu-toggle.json';
 import sendAnim from '../assets/lottie/send.json';
 import shieldNdaAnim from '../assets/lottie/shield-nda.json';
-import themeToggleAnim from '../assets/lottie/theme-toggle.json';
 
 export type LottieIconName =
   | 'brand-code'
-  | 'theme-toggle'
   | 'github'
   | 'linkedin'
   | 'send'
@@ -63,7 +61,6 @@ export type LottieIconName =
 
 const LOTTIE_REGISTRY: Record<LottieIconName, Record<string, unknown>> = {
   'brand-code': brandCodeAnim,
-  'theme-toggle': themeToggleAnim,
   github: githubAnim,
   linkedin: linkedinAnim,
   send: sendAnim,

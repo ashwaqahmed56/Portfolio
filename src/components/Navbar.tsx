@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Moon, Sun } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import { LottieIcon } from './LottieIcon';
@@ -134,31 +135,53 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Lottie Theme Toggle + Primary CTA + Lottie Mobile Trigger */}
+        {/* Zone 3: Theme Switch + Primary CTA + Lottie Mobile Trigger */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
+            role="switch"
+            aria-checked={isDark}
             onClick={toggleTheme}
             data-testid="theme-toggle"
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-secondary)] shadow-xs transition-all duration-150 hover:border-[var(--border-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
+            className="relative grid h-9 w-[68px] shrink-0 cursor-pointer grid-cols-2 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-inset)] p-[3px] transition-colors duration-200 hover:border-[var(--border-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
           >
-            <LottieIcon
-              name="theme-toggle"
-              tone={isDark ? 'primary' : 'accent'}
-              targetFrame={isDark ? 15 : 80}
-              speed={1.5}
-              className="h-6 w-6"
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-[3px] left-[3px] h-7 w-[30px] rounded-full shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                isDark
+                  ? 'translate-x-[30px] bg-[#2E2E2E] ring-1 ring-white/15'
+                  : 'translate-x-0 bg-[#FFFFFF] ring-1 ring-black/10'
+              }`}
             />
-            <span className="hidden sm:inline">
-              {isDark ? 'Light' : 'Dark'}
+            <span className="relative z-10 flex items-center justify-center">
+              <Sun
+                className={`h-3.5 w-3.5 transition-colors duration-200 ${
+                  !isDark
+                    ? 'text-[#2A2A2A]'
+                    : 'text-[var(--text-faint)]'
+                }`}
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </span>
+            <span className="relative z-10 flex items-center justify-center">
+              <Moon
+                className={`h-3.5 w-3.5 transition-colors duration-200 ${
+                  isDark
+                    ? 'text-[#EBEBEB]'
+                    : 'text-[var(--text-faint)]'
+                }`}
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
             </span>
           </button>
 
           <a
             href="#contact"
-            className="hidden rounded-lg bg-[#E10600] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#BA0500] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E10600] md:inline-flex"
+            className="hidden h-9 items-center rounded-lg bg-[#E10600] px-4 text-xs font-semibold text-white shadow-xs transition-colors duration-150 hover:bg-[#BA0500] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E10600] md:inline-flex"
           >
             Get in Touch
           </a>
@@ -168,7 +191,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600] md:hidden"
           >
             <LottieIcon
               name="menu-toggle"
