@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Safira March", "Safira", "Playfair Display", Georgia, serif;
+  --font-script: "Parisienne", cursive;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-base: #e4e4e4;
+  --bg-alt: #d5d5d5;
+  --bg-surface: #f4f4f4;
+  --bg-surface-hover: #fafafa;
+  --bg-inset: #cfcfcf;
+  --bg-inset-deep: #c0c0c0;
+  --bg-selected: #f5e2e2;
+  --bg-nav: rgba(228, 228, 228, 0.9);
+  --bg-nav-top: rgba(228, 228, 228, 0.68);
+  --border-subtle: rgba(42, 42, 42, 0.16);
+  --border-strong: rgba(42, 42, 42, 0.28);
+  --border-hover: rgba(42, 42, 42, 0.48);
+  --text-primary: #2a2a2a;
+  --text-secondary: #383838;
+  --text-muted: #4a4a4a;
+  --text-faint: #575757;
+  --accent-solid: #e10600;
+  --accent-solid-hover: #ba0500;
+  --accent-text: #c20500;
+  --accent-display: #e10600;
+  --accent-border: rgba(225, 6, 0, 0.48);
+  --shadow-card: 0 1px 2px rgba(42, 42, 42, 0.06), 0 10px 28px -14px rgba(42, 42, 42, 0.14);
+  --shadow-card-hover: 0 6px 18px rgba(42, 42, 42, 0.1), 0 18px 36px -16px rgba(225, 6, 0, 0.18);
+  --shadow-modal: 0 24px 64px -16px rgba(42, 42, 42, 0.3);
+  --scrollbar-track: #d5d5d5;
+  --scrollbar-thumb: #7a7a7a;
+  --scrollbar-thumb-hover: #e10600;
+  --scrollbar-thumb-active: #2a2a2a;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-base: #1b1b1b;
+  --bg-alt: #222222;
+  --bg-surface: #2a2a2a;
+  --bg-surface-hover: #323232;
+  --bg-inset: #202020;
+  --bg-inset-deep: #161616;
+  --bg-selected: #382020;
+  --bg-nav: rgba(27, 27, 27, 0.9);
+  --bg-nav-top: rgba(27, 27, 27, 0.56);
+  --border-subtle: rgba(192, 192, 192, 0.16);
+  --border-strong: rgba(192, 192, 192, 0.28);
+  --border-hover: rgba(192, 192, 192, 0.46);
+  --text-primary: #ebebeb;
+  --text-secondary: #c0c0c0;
+  --text-muted: #a6a6a6;
+  --text-faint: #8e8e8e;
+  --accent-solid: #e10600;
+  --accent-solid-hover: #ba0500;
+  --accent-text: #ff4d47;
+  --accent-display: #ff3b36;
+  --accent-border: rgba(225, 6, 0, 0.58);
+  --shadow-card: none;
+  --shadow-card-hover: 0 18px 40px -24px rgba(225, 6, 0, 0.28);
+  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.78);
+  --scrollbar-track: #1b1b1b;
+  --scrollbar-thumb: #4a4a4a;
+  --scrollbar-thumb-hover: #e10600;
+  --scrollbar-thumb-active: #c0c0c0;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2.5px solid var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-active);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    letter-spacing: 0.008em;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .font-serif-italic {
+    font-family: var(--font-script);
+    font-style: normal;
+  }
+}
+
+.layout-container {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.8vw, 4.5rem);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card-interactive {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 40s linear infinite;
+  will-change: transform;
+}
+
+.animate-slow-spin {
+  animation: slow-spin 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-slow-spin-reverse {
+  animation: slow-spin-reverse 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-slow-spin,
+  .animate-slow-spin-reverse {
+    animation: none !important;
+  }
+}
