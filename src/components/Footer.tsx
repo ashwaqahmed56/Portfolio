@@ -1,4 +1,6 @@
+import { Mail, MessageCircle } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { buildGmailComposeUrl, buildWhatsAppUrl } from '../utils/portfolioLogic';
 import { LottieIcon } from './LottieIcon';
 
 export function Footer() {
@@ -67,6 +69,25 @@ export function Footer() {
           >
             <LottieIcon name="linkedin" tone="muted" className="h-3.5 w-3.5" />
             <span>LinkedIn</span>
+          </a>
+          <button
+            type="button"
+            onClick={() =>
+              window.open(buildWhatsAppUrl(), '_blank', 'noopener,noreferrer')
+            }
+            className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-[var(--text-primary)]"
+          >
+            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </button>
+          <a
+            href={buildGmailComposeUrl({ to: PROFILE.email })}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--text-primary)]"
+          >
+            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Gmail</span>
           </a>
           <a
             href="#home"

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { EDUCATION, EXPERIENCES, PROFILE } from '../data/portfolioData';
+import { buildGmailComposeUrl } from '../utils/portfolioLogic';
 
 export function AboutExperienceSection() {
   const timelineRef = useRef<HTMLDivElement | null>(null);
@@ -92,7 +93,9 @@ export function AboutExperienceSection() {
                   </dt>
                   <dd className="mt-1 truncate text-sm font-medium text-[var(--text-primary)]">
                     <a
-                      href={PROFILE.socials.email}
+                      href={buildGmailComposeUrl({ to: PROFILE.email })}
+                      target="_blank"
+                      rel="noreferrer"
                       className="transition-colors hover:text-[var(--accent-text)]"
                     >
                       {PROFILE.email}
@@ -127,7 +130,7 @@ export function AboutExperienceSection() {
               Professional trajectory and academic foundation.
             </h2>
             <p className="mt-3 text-base text-[var(--text-muted)]">
-              Internal engineering promotion at Copyright Integrity International (Sep 2026), live broadcast compliance protection, full-stack internship, and BCA honors.
+              Progression from Web Search Analyst to Associate Developer at Copyright Integrity International (Sep 2026), live broadcast compliance protection, full-stack internship, and BCA honors.
             </p>
           </div>
 

@@ -81,25 +81,24 @@ export const PROFILE = {
     'Anti-Piracy Tooling Builder',
     'Full-Stack & Python Engineer',
     'Browser Extension Developer',
-    'Software & API Tester',
+    'AI-Agentic & QA Engineer',
   ],
-  tagline: 'Associate Developer at CII · Full-Stack, Extensions & Python Systems',
+  tagline: 'Associate Developer at CII · Full-Stack, Extensions & AI-Agentic Coding',
   bioLead:
-    'Associate Developer at Copyright Integrity International (CII) in Bengaluru (internally switched Sep 2026) and BCA graduate (8.93 CGPA). Built 7+ internal automation tools and browser extensions that cut repetitive manual workflows by 70–80%, alongside personal builds on GitHub.',
+    'Associate Developer at Copyright Integrity International (CII) in Bengaluru (Hybrid, transitioned Sep 2026) and BCA graduate (8.93 CGPA). Built 7+ internal automation tools and browser extensions using AI-agentic coding workflows that cut repetitive manual workflows by 70–80%, alongside personal builds on GitHub.',
   aboutParagraphs: [
-    "I'm an Associate Developer at Copyright Integrity International (CII) in Bengaluru, India, building reliable internal web dashboards, desktop utilities, and browser extensions for operational anti-piracy teams.",
-    'After joining CII as a Web Search Analyst in August 2025—helping protect major broadcasts including ICC, IPL, SANZAAR, and BCB—I transitioned internally to Associate Developer in September 2026. The 7+ internal tools I have delivered reduced manual operational effort across daily workflows by 70–80%.',
-    'Outside work, I publish personal projects on GitHub spanning network utilities, desktop media players, ML-integrated Flask apps, and clean responsive interfaces across Python, TypeScript, and modern AI-assisted workflows.',
+    "I'm an Associate Developer at Copyright Integrity International (CII) in Bengaluru, India (Hybrid), building reliable internal web dashboards, desktop utilities, and browser extensions for operational anti-piracy teams.",
+    'After joining CII as a Web Search Analyst in August 2025—helping protect major broadcasts including ICC, IPL, SANZAAR, and BCB—I transitioned to Associate Developer in September 2026. Combining AI-agentic coding workflows with automated testing, the 7+ internal tools I have delivered reduced manual operational effort across daily workflows by 70–80%.',
+    'Outside work, I publish personal projects on GitHub spanning network utilities, desktop media players, ML-integrated Flask apps, and clean responsive interfaces across Python, TypeScript, and modern AI coding agents.',
   ],
   motto: 'Build. Automate. Improve. Repeat.',
   degree: 'BCA — CGPA: 8.93 / 10',
   email: 'ashwaqahmed5367@gmail.com',
-  phone: '+91 9980099781',
   location: 'Bengaluru, Karnataka, India',
-  availability: 'Associate Developer @ Copyright Integrity International',
+  availability: 'Associate Developer @ Copyright Integrity International · Hybrid',
   socials: {
     github: 'https://github.com/ashwaqahmed56',
-    linkedin: 'https://www.linkedin.com/in/ashwaq-ahmed-a371b236b/',
+    linkedin: 'https://www.linkedin.com/in/ashwaqahmed56/',
     email: 'mailto:ashwaqahmed5367@gmail.com',
   },
 };
@@ -146,23 +145,23 @@ export const MARQUEE_ITEMS_SECONDARY = [
   'PyTorch & OpenCV',
   'REST & WebSocket Services',
   'Structured QA & Reporting',
-  'AI-Assisted Engineering',
+  'AI-Agentic Coding',
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: 'cii-associate-dev',
     period: 'Sep 2026 – Present',
-    role: 'Associate Developer (Internal Switch)',
+    role: 'Associate Developer',
     company: 'Copyright Integrity International (CII)',
-    location: 'Bengaluru, India',
+    location: 'Bengaluru, India · Hybrid',
     type: 'Full-Time Engineering · Internal Automation',
     impactEvents: ['70–80% Manual Work Saved', '7+ Internal Tools'],
     highlights: [
-      'Transitioned internally from Web Search Analyst to Associate Developer in September 2026 to engineer internal automation software and browser tooling for CII operations.',
+      'Transitioned from Web Search Analyst to Associate Developer in September 2026 to engineer internal automation software and browser tooling for CII operations.',
       'Designed and built 7+ internal tools—covering bug/release tracking, evidence organization, automated link verification, metric reporting, DMCA workflow consolidation, and status auditing.',
       'Reduced repetitive manual operational work across teams by 70–80%, replacing fragmented manual checks with unified, reliable interfaces.',
-      'Applied privacy-first execution, automated testing, and structured error handling to keep internal tools dependable for daily production use.',
+      'Leveraged AI-agentic coding workflows paired with privacy-first execution, automated testing, and structured error handling to keep internal tools dependable for daily production use.',
     ],
   },
   {
@@ -170,7 +169,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: 'Aug 2025 – Sep 2026',
     role: 'Web Search Analyst',
     company: 'Copyright Integrity International (CII)',
-    location: 'Bengaluru, India',
+    location: 'Bengaluru, India · Hybrid',
     type: 'Content Compliance & Analytics',
     impactEvents: ['ICC', 'IPL', 'SANZAAR', 'BCB'],
     highlights: [
@@ -182,10 +181,10 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: 'qspiders-intern',
-    period: 'Training & Internship',
-    role: 'Full-Stack & Web Development Intern',
+    period: 'Jun 2025 – Mar 2026',
+    role: 'Full-Stack Web Development Intern (Python)',
     company: 'QSpiders',
-    location: 'Bengaluru, India',
+    location: 'Bengaluru, India · On-site',
     type: 'Full-Stack Training',
     highlights: [
       'Completed intensive full-stack development training focused on Python, HTML5, CSS3, JavaScript, and SQL.',
@@ -261,12 +260,13 @@ export const SKILL_DOMAINS: SkillDomain[] = [
   {
     id: 'ai-workflows',
     index: '03',
-    name: 'AI-Assisted Engineering',
+    name: 'AI-Agentic Coding & Workflows',
     summary:
-      'Accelerating architecture, prototyping, debugging, and workflow automation with AI tooling.',
+      'Using AI coding agents to accelerate architecture, prototyping, debugging, and end-to-end automation.',
     workflowRole:
-      'Combining AI coding agents and structured prompt engineering with strict human verification.',
+      'Combining AI-agentic coding workflows and structured prompt engineering with automated tests and human verification.',
     tools: [
+      'AI Agentic Coding',
       'AI Coding Agents',
       'Prompt Engineering',
       'Code Automation',

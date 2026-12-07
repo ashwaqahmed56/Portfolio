@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { COMPANY_TOOLS, EXPERIENCES, PROJECTS } from '../data/portfolioData';
 import {
   applyCalculatorInput,
+  buildGmailComposeUrl,
+  buildMailtoUrl,
+  buildWhatsAppUrl,
   filterProjects,
   getMlSampleById,
   getSkillRelatedProjects,
@@ -97,4 +100,33 @@ test('COMPANY_TOOLS contains all 7 CII internal builds with valid scopes and vis
   const combinedPython = getSkillRelatedProjects('python', [...COMPANY_TOOLS, ...PROJECTS]);
   assert.ok(combinedPython.some((item) => item.id === 'stream-recon'));
   assert.ok(combinedPython.some((item) => item.id === 'sociowatch'));
+});
+
+test('buildGmailComposeUrl, buildMailtoUrl, and buildWhatsAppUrl build valid contact links', () => {
+  const gmailUrl = buildGmailComposeUrl({
+    to: 'ashwaqahmed5367@gmail.com',
+    subject: 'Frontend Role',
+    body: 'Hello Ashwaq',
+  });
+  const parsedGmail = new URL(gmailUrl);
+  assert.equal(parsedGmail.origin, 'https://mail.google.com');
+  assert.equal(parsedGmail.searchParams.get('view'), 'cm');
+  assert.equal(parsedGmail.searchParams.get('fs'), '1');
+  assert.equal(parsedGmail.searchParams.get('to'), 'ashwaqahmed5367@gmail.com');
+  assert.equal(parsedGmail.searchParams.get('su'), 'Frontend Role');
+  assert.equal(parsedGmail.searchParams.get('body'), 'Hello Ashwaq');
+
+  const mailtoUrl = buildMailtoUrl({
+    to: 'ashwaqahmed5367@gmail.com',
+    subject: 'Hello World',
+    body: 'Line 1',
+  });
+  assert.equal(
+    mailtoUrl,
+    'mailto:ashwaqahmed5367@gmail.com?subject=Hello%20World&body=Line%201'
+  );
+
+  const waUrl = buildWhatsAppUrl('Hi there');
+  assert.ok(waUrl.startsWith('https://wa.me/'));
+  assert.ok(waUrl.includes('text=Hi%20there'));
 });

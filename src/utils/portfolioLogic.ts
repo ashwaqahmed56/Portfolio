@@ -109,6 +109,56 @@ export function validateContactForm(
   };
 }
 
+export interface EmailDraftParams {
+  to: string;
+  subject?: string;
+  body?: string;
+}
+
+export function buildGmailComposeUrl({
+  to,
+  subject = '',
+  body = '',
+}: EmailDraftParams): string {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: to.trim(),
+  });
+  if (subject.trim()) {
+    params.set('su', subject.trim());
+  }
+  if (body.trim()) {
+    params.set('body', body.trim());
+  }
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+export function buildMailtoUrl({
+  to,
+  subject = '',
+  body = '',
+}: EmailDraftParams): string {
+  const queryParts: string[] = [];
+  if (subject.trim()) {
+    queryParts.push(`subject=${encodeURIComponent(subject.trim())}`);
+  }
+  if (body.trim()) {
+    queryParts.push(`body=${encodeURIComponent(body.trim())}`);
+  }
+  return queryParts.length > 0
+    ? `mailto:${to.trim()}?${queryParts.join('&')}`
+    : `mailto:${to.trim()}`;
+}
+
+const WHATSAPP_COUNTRY_AND_NUMBER = ['91', '99800', '99781'].join('');
+
+export function buildWhatsAppUrl(
+  message = 'Hi Ashwaq, I came across your portfolio and would like to connect.'
+): string {
+  return `https://wa.me/${WHATSAPP_COUNTRY_AND_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export type CalculatorOperator = '+' | '-' | '×' | '÷';
 
 export interface CalculatorState {

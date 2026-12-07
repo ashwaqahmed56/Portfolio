@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { PROFILE, PROOF_METRICS } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
+import { buildGmailComposeUrl, buildWhatsAppUrl } from '../utils/portfolioLogic';
 import { KineticFieldCanvas } from './KineticFieldCanvas';
 import { LottieIcon, type LottieIconName } from './LottieIcon';
 import { MagneticWrapper, TiltSurface } from './MotionPrimitives';
@@ -27,9 +28,9 @@ const STUDIO_PILLARS: StudioPillar[] = [
   {
     id: 'ai',
     label: 'AI Workflows',
-    headline: 'Agents · Prompting · Automation',
+    headline: 'Agentic Coding · Prompting · Automation',
     summary:
-      'AI-assisted prototyping, automated debugging, and practical ML web deployment.',
+      'AI-agentic coding workflows, automated debugging, and practical ML web deployment.',
     lottieName: 'hero-ai',
   },
   {
@@ -297,7 +298,7 @@ export function HeroSection() {
                 />
               </a>
 
-              <div className="flex items-center gap-2 sm:ml-1">
+              <div className="flex flex-wrap items-center gap-2 sm:ml-1">
                 <a
                   href={PROFILE.socials.github}
                   target="_blank"
@@ -332,6 +333,31 @@ export function HeroSection() {
                     className="h-5 w-5"
                   />
                 </a>
+                <a
+                  href={buildGmailComposeUrl({ to: PROFILE.email })}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Connect via Gmail"
+                  title="Connect via Gmail"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-xs transition-colors duration-150 hover:border-[var(--border-hover)] hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
+                >
+                  <Mail className="h-5 w-5" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.open(
+                      buildWhatsAppUrl(),
+                      '_blank',
+                      'noopener,noreferrer'
+                    )
+                  }
+                  aria-label="Connect via WhatsApp"
+                  title="Connect via WhatsApp"
+                  className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] shadow-xs transition-colors duration-150 hover:border-[var(--border-hover)] hover:text-[var(--accent-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E10600]"
+                >
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                </button>
               </div>
             </motion.div>
           </div>
