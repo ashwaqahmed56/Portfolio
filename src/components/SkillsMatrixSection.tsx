@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import {
-  COMPANY_TOOLS,
   PROJECTS,
   SKILL_DOMAINS,
   type ProjectItem,
@@ -14,7 +13,7 @@ interface SkillsMatrixSectionProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
-const ALL_WORK_ITEMS: ProjectItem[] = [...COMPANY_TOOLS, ...PROJECTS];
+const ALL_WORK_ITEMS: ProjectItem[] = [...PROJECTS];
 
 export function SkillsMatrixSection({
   onSelectProject,
@@ -46,11 +45,11 @@ export function SkillsMatrixSection({
               Technologies and engineering disciplines.
             </h2>
             <p className="mt-3 text-base text-[var(--text-muted)]">
-              Select any capability domain to inspect its workflow role, tooling stack, and related CII tools or personal builds.
+              Select any capability domain to inspect its workflow role, tooling stack, and related personal GitHub builds.
             </p>
           </div>
           <p className="font-mono text-xs tabular-nums text-[var(--text-faint)]">
-            6 Domains · 13 Shipped Tools &amp; Builds
+            6 Domains · {PROJECTS.length} Personal Builds
           </p>
         </div>
 
@@ -174,7 +173,7 @@ export function SkillsMatrixSection({
 
               <div className="border-t border-[var(--border-subtle)] pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
                 <p className="text-xs font-medium text-[var(--text-muted)]">
-                  Applied in CII Tools &amp; Personal Builds
+                  Applied in Personal GitHub Builds
                 </p>
                 {relatedProjects.length > 0 ? (
                   <div className="mt-4 space-y-2.5">
@@ -190,11 +189,6 @@ export function SkillsMatrixSection({
                             <p className="truncate text-sm font-medium text-[var(--text-primary)]">
                               {project.title}
                             </p>
-                            {project.scope === 'company' && (
-                              <span className="shrink-0 rounded bg-[#E10600]/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-text)]">
-                                CII
-                              </span>
-                            )}
                           </div>
                           <p className="mt-0.5 text-xs text-[var(--text-faint)]">
                             {project.category} · {project.year}

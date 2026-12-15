@@ -5,7 +5,6 @@
 
 import { useState } from 'react';
 import {
-  COMPANY_TOOLS,
   MARQUEE_ITEMS_PRIMARY,
   MARQUEE_ITEMS_SECONDARY,
   PROJECTS,
@@ -26,7 +25,7 @@ import { ProjectLightboxModal } from './components/ProjectLightboxModal';
 import { ProjectsShowcaseSection } from './components/ProjectsShowcaseSection';
 import { SkillsMatrixSection } from './components/SkillsMatrixSection';
 
-const ALL_BUILDS: ProjectItem[] = [...COMPANY_TOOLS, ...PROJECTS];
+const ALL_BUILDS: ProjectItem[] = [...PROJECTS];
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(

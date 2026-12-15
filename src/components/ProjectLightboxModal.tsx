@@ -20,66 +20,6 @@ interface ProjectLightboxModalProps {
   onClose: () => void;
 }
 
-function ConfidentialCompanyBrief({ project }: { project: ProjectItem }) {
-  return (
-    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-5">
-      <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-        <span>Internal Production Summary</span>
-        <span className="font-mono text-[var(--accent-text)]">
-          {project.year}
-        </span>
-      </div>
-
-      <div className="mt-4 space-y-3">
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-          <p className="font-mono text-[11px] text-[var(--text-faint)]">
-            Role &amp; Ownership
-          </p>
-          <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">
-            {project.roleLabel ?? 'Copyright Integrity International (CII)'}
-          </p>
-        </div>
-
-        {project.impactStat && (
-          <div className="rounded-xl border border-[#E10600]/35 bg-[var(--bg-selected)] p-4">
-            <p className="font-mono text-[11px] text-[var(--accent-text)]">
-              Measured Impact
-            </p>
-            <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">
-              {project.impactStat}
-            </p>
-          </div>
-        )}
-
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-          <div className="flex items-center gap-2">
-            <LottieIcon
-              name="shield-nda"
-              tone="primary"
-              autoplay
-              loop
-              className="h-5 w-5"
-            />
-            <p className="font-mono text-xs font-medium text-[var(--text-primary)]">
-              Intellectual Property Notice
-            </p>
-          </div>
-          <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-            Internal architecture, source code, and proprietary anti-piracy workflows are intentionally omitted to protect company intellectual property.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 border-t border-[var(--border-subtle)] pt-4">
-        <p className="text-xs text-[var(--text-faint)]">General Stack</p>
-        <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
-          {project.technologies.join(' · ')}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function InteractiveSystemsPreview({ project }: { project: ProjectItem }) {
   const [selectedStep, setSelectedStep] = useState(0);
 
@@ -540,9 +480,7 @@ export function ProjectLightboxModal({
 
                 <div className="mt-6">
                   <p className="text-xs font-medium text-[var(--text-muted)]">
-                    {project.scope === 'company'
-                      ? 'Impact & Operational Scope'
-                      : 'Key Implementation Notes'}
+                    Key Implementation Notes
                   </p>
                   <ul className="mt-3 space-y-2.5 text-sm text-[var(--text-muted)]">
                     {project.architecture.map((point, idx) => (
@@ -565,7 +503,7 @@ export function ProjectLightboxModal({
                 </div>
 
                 <div className="mt-6">
-                  {project.sourceUrl ? (
+                  {project.sourceUrl && (
                     <a
                       href={project.sourceUrl}
                       target="_blank"
@@ -579,17 +517,6 @@ export function ProjectLightboxModal({
                         className="h-4 w-4"
                       />
                     </a>
-                  ) : (
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-2.5 text-xs font-medium text-[var(--text-secondary)]">
-                      <LottieIcon
-                        name="shield-nda"
-                        tone="primary"
-                        className="h-4 w-4"
-                      />
-                      <span>
-                        Proprietary Internal Tool · Copyright Integrity International (CII)
-                      </span>
-                    </div>
                   )}
                 </div>
               </div>
@@ -607,12 +534,9 @@ export function ProjectLightboxModal({
                 {project.demoType === 'knightbite-ui' && (
                   <InteractiveLayoutPreview key={project.id} mode="knightbite" />
                 )}
-                {project.demoType === 'systems-architecture' &&
-                  (project.scope === 'company' ? (
-                    <ConfidentialCompanyBrief key={project.id} project={project} />
-                  ) : (
-                    <InteractiveSystemsPreview key={project.id} project={project} />
-                  ))}
+                {project.demoType === 'systems-architecture' && (
+                  <InteractiveSystemsPreview key={project.id} project={project} />
+                )}
               </div>
             </div>
           </motion.div>

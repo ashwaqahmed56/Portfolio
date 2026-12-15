@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { COMPANY_TOOLS, EXPERIENCES, PROJECTS } from '../data/portfolioData';
+import { EXPERIENCES, PROJECTS } from '../data/portfolioData';
 import {
   applyCalculatorInput,
   buildGmailComposeUrl,
@@ -85,21 +85,17 @@ test('getMlSampleById resolves deterministic ML pipeline samples', () => {
   assert.ok(audioSample.predictions[0].confidence > 80);
 });
 
-test('COMPANY_TOOLS contains all 7 CII internal builds with valid scopes and visual presets', () => {
-  assert.equal(COMPANY_TOOLS.length, 7);
-  const ids = new Set(COMPANY_TOOLS.map((t) => t.id));
-  assert.equal(ids.size, 7);
-  for (const tool of COMPANY_TOOLS) {
-    assert.equal(tool.scope, 'company');
-    assert.ok(tool.visualPreset);
-    assert.ok(tool.architecture.length >= 3);
+test('PROJECTS contains only public personal builds and current CII experience avoids internal tool listings', () => {
+  assert.equal(PROJECTS.length, 6);
+  const ids = new Set(PROJECTS.map((p) => p.id));
+  assert.equal(ids.size, 6);
+  for (const project of PROJECTS) {
+    assert.equal(project.scope, 'personal');
+    assert.ok(project.sourceUrl);
+    assert.ok(project.architecture.length >= 3);
   }
   assert.equal(EXPERIENCES[0].id, 'cii-associate-dev');
   assert.equal(EXPERIENCES[0].period, 'Sep 2026 – Present');
-
-  const combinedPython = getSkillRelatedProjects('python', [...COMPANY_TOOLS, ...PROJECTS]);
-  assert.ok(combinedPython.some((item) => item.id === 'stream-recon'));
-  assert.ok(combinedPython.some((item) => item.id === 'sociowatch'));
 });
 
 test('buildGmailComposeUrl, buildMailtoUrl, and buildWhatsAppUrl build valid contact links', () => {
